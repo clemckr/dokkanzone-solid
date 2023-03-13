@@ -128,7 +128,7 @@ const CardPage: Component = () => {
             <Tabs items={tabsItems()} />
           </div>
 
-          <div class="px-4">
+          <div class="flex flex-col gap-y-8 px-4">
             <Outlet />
           </div>
         </main>
