@@ -14,7 +14,7 @@ const CardInfos: Component = () => {
       {/* Partners */}
       <section class="flex w-full flex-col gap-y-4">
         <h2 class="text-title-medium">Partenaires</h2>
-        <div class="grid grid-cols-fill-24 gap-6">
+        <div class="grid grid-cols-fill-16 gap-6 lg:grid-cols-fill-20">
           <For each={card().partners}>{(id) => <CardThumbnail id={id} />}</For>
         </div>
       </section>
@@ -42,7 +42,7 @@ const CardInfos: Component = () => {
               ? "Cartes dont l'attaque spé. peut être augmentée"
               : "Cartes permettant d'augmenter l'attaque spé."}
           </h2>
-          <div class="grid grid-cols-fill-24 gap-6">
+          <div class="grid grid-cols-fill-16 gap-6 lg:grid-cols-fill-20">
             <For
               each={
                 card().canRaiseCards.length > 0

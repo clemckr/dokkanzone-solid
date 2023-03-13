@@ -123,12 +123,14 @@ const CardPage: Component = () => {
           </section>
         </aside>
 
-        <main class="flex min-w-0 flex-1 flex-col gap-y-8 px-4">
-          <div class="sticky top-0 w-full self-start">
+        <main class="flex min-w-0 flex-1 flex-col gap-y-8">
+          <div class="sticky top-0 z-[100] w-full self-start bg-light-surface px-4 dark:bg-dark-surface">
             <Tabs items={tabsItems()} />
           </div>
 
-          <Outlet />
+          <div class="px-4">
+            <Outlet />
+          </div>
         </main>
       </div>
     </div>
