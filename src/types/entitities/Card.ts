@@ -31,6 +31,7 @@ export type Card = {
   raisedByCards: number[];
   canRaiseCards: number[];
   partners: number[];
+  year: number;
   date: string;
   sellingExchangePoint: number;
 };

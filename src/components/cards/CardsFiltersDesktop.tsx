@@ -6,6 +6,7 @@ import CardsCollectionsFilter from "./filters/CardsCollectionsFilter";
 import CardsOthersFilter from "./filters/CardsOthersFilter";
 import CardsRaritiesFilter from "./filters/CardsRaritiesFilter";
 import CardsTypesFilter from "./filters/CardsTypesFilter";
+import CardsYearsFilter from "./filters/CardsYearsFilter";
 
 const CardsFiltersDesktop: Component = () => {
   return (
@@ -40,6 +41,11 @@ const CardsFiltersDesktop: Component = () => {
       <div class="flex flex-col gap-y-3">
         <h3 class="text-title-medium">Catégories</h3>
         <CardsCategoriesFilter isLimitedHeight />
+      </div>
+      {/* Years */}
+      <div class="flex flex-col gap-y-3">
+        <h3 class="text-title-medium">Années</h3>
+        <CardsYearsFilter />
       </div>
     </div>
   );

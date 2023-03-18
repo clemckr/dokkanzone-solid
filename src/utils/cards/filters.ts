@@ -50,6 +50,10 @@ export const filterCardByCategories: FilterCardFunction<CardsFilterCategories> =
       ? categories.ids.every((id) => card.categories.includes(id))
       : categories.ids.some((id) => card.categories.includes(id));
 
+export const filterCardByYears: FilterCardFunction<number[]> = (card, years) =>
+  !years.length ||
+  years.includes(card.year);
+
 export const filterCardByMax: FilterCardFunction<boolean> = (card, max) =>
   !max || card.awakenedCards.length === 0;
 
@@ -72,6 +76,7 @@ export const filterCard = (card: Card, filter: CardsFilter) => (
   filterCardByRarities(card, filter.rarities) &&
   filterCardByCollections(card, filter.collections) &&
   filterCardByCategories(card, filter.categories) &&
+  filterCardByYears(card, filter.years) &&
   filterCardByMax(card, filter.max) &&
   filterCardByEza(card, filter.eza) &&
   filterCardByOwned(card, filter.owned) &&

@@ -12,6 +12,7 @@ export type CardsFilter = {
   collections: CardCollection[];
   categories: CardsFilterCategories;
   links: number[];
+  years: number[];
   max: boolean;
   eza: boolean;
   owned: boolean;

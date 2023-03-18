@@ -16,6 +16,7 @@ import CardsCollectionsFilter from "./filters/CardsCollectionsFilter";
 import CardsOthersFilter from "./filters/CardsOthersFilter";
 import CardsRaritiesFilter from "./filters/CardsRaritiesFilter";
 import CardsTypesFilter from "./filters/CardsTypesFilter";
+import CardsYearsFilter from "./filters/CardsYearsFilter";
 
 type Props = {
   onClose: JSX.EventHandlerUnion<HTMLButtonElement, MouseEvent>;
@@ -141,6 +142,11 @@ const CardsFilters: Component<Props> = (props) => {
                 )}
               </For>
             </div>
+          </div>
+          {/* Years */}
+          <div class="flex flex-col gap-y-3">
+            <h3 class="text-title-medium">Autres</h3>
+            <CardsYearsFilter />
           </div>
         </div>
       </main>

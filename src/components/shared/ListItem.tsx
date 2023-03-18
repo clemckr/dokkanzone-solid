@@ -16,11 +16,11 @@ const ListItem: Component<Props> = (props) => {
         id={props.name}
         checked={props.checked}
         onChange={props.onChange}
-        class="h-5 w-5 accent-light-primary dark:accent-dark-primary"
+        class="h-5 w-5 cursor-pointer accent-light-primary dark:accent-dark-primary"
       />
       <label
         for={props.name}
-        class="flex h-full w-full items-center truncate text-body-medium"
+        class="flex h-full w-full cursor-pointer items-center truncate text-body-medium"
       >
         <span class="truncate">{props.label}</span>
       </label>

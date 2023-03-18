@@ -2,7 +2,6 @@ import FilterChip from "@/components/shared/FilterChip";
 import { cardsFilter, setCardsFilter } from "@/store/cards.store";
 import { CardRarity } from "@/types/entitities/enums/CardRarity";
 import { Component } from "solid-js";
-import { produce } from "solid-js/store";
 
 const CardsRaritiesFilter: Component = () => {
   const handleRarityChange = (rarity: CardRarity) => {

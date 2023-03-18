@@ -1,7 +1,6 @@
 import CardsFilters from "@/components/cards/CardsFilter";
 import CardsFiltersDesktop from "@/components/cards/CardsFiltersDesktop";
 import CardsList from "@/components/cards/CardsList";
-import CloseIcon from "@/components/icons/CloseIcon";
 import Fab from "@/components/shared/Fab";
 import Header from "@/components/shared/Header";
 import SearchField from "@/components/shared/SearchField";

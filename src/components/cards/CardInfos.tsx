@@ -1,4 +1,5 @@
 import { cardsDic } from "@/store/cards.store";
+import { ASSETS_URL } from "@/utils/constants";
 import { useParams } from "@solidjs/router";
 import { Component, createMemo, For, Show } from "solid-js";
 import CardThumbnail from "./CardThumbnail";
@@ -20,15 +21,31 @@ const CardInfos: Component = () => {
       </section>
 
       {/* Summons */}
-      <section class="flex w-full flex-col gap-y-4">
-        <h2 class="text-title-medium">Portails</h2>
-        <div class="flex gap-x-4 overflow-x-auto pb-1">
-          <div class="aspect-[4/3] h-48 rounded bg-light-on-surface/10 dark:bg-dark-on-surface/10"></div>
-          <div class="aspect-[4/3] h-48 rounded bg-light-on-surface/10 dark:bg-dark-on-surface/10"></div>
-          <div class="aspect-[4/3] h-48 rounded bg-light-on-surface/10 dark:bg-dark-on-surface/10"></div>
-          <div class="aspect-[4/3] h-48 rounded bg-light-on-surface/10 dark:bg-dark-on-surface/10"></div>
-        </div>
-      </section>
+      <Show when={card().collection !== "F2P"}>
+        <section class="flex w-full flex-col gap-y-4">
+          <h2 class="text-title-medium">Portails</h2>
+          <div class="flex gap-x-4 overflow-x-auto pb-1">
+            <div class="aspect-[4/3] h-48 rounded bg-light-on-surface/10 dark:bg-dark-on-surface/10"></div>
+            <div class="aspect-[4/3] h-48 rounded bg-light-on-surface/10 dark:bg-dark-on-surface/10"></div>
+            <div class="aspect-[4/3] h-48 rounded bg-light-on-surface/10 dark:bg-dark-on-surface/10"></div>
+            <div class="aspect-[4/3] h-48 rounded bg-light-on-surface/10 dark:bg-dark-on-surface/10"></div>
+          </div>
+        </section>
+      </Show>
+      <Show when={card().event !== null}>
+        <section class="flex w-full flex-col gap-y-4">
+          <h2 class="text-title-medium">Event</h2>
+          <div class="flex gap-x-4 overflow-x-auto pb-1">
+            <img
+              src={`${ASSETS_URL}/events/${card().event}/event_${
+                card().event
+              }_event.png`}
+              alt="Event"
+              class="max-h-64 rounded"
+            />
+          </div>
+        </section>
+      </Show>
 
       {/* Raise */}
       <Show

@@ -4,13 +4,12 @@ import CardAwakenings from "./components/cards/CardAwakenings";
 import CardInfos from "./components/cards/CardInfos";
 import CardSpecs from "./components/cards/CardSpecs";
 import CardTransformations from "./components/cards/CardTransformations";
+import CardPage from "./pages/CardPage";
 import { CardProvider } from "./pages/CardProvider";
+import HomePage from "./pages/HomePage";
 import { cards } from "./store/cards.store";
 import { categories } from "./store/categories.store";
 import { links } from "./store/links.store";
-
-const HomePage = lazy(() => import("./pages/HomePage"));
-const CardPage = lazy(() => import("./pages/CardPage"));
 
 const App: Component = () => {
   return (
