@@ -4,6 +4,7 @@ import { CardClass } from "@/types/entitities/enums/CardClass";
 import { CardCollection } from "@/types/entitities/enums/CardCollection";
 import { CardRarity } from "@/types/entitities/enums/CardRarity";
 import { CardType } from "@/types/entitities/enums/CardType";
+import { box } from "../box";
 
 type FilterCardFunction<T> = (card: Card, filter: T) => boolean;
 
@@ -60,13 +61,13 @@ export const filterCardByMax: FilterCardFunction<boolean> = (card, max) =>
 export const filterCardByEza: FilterCardFunction<boolean> = (card, eza) =>
   !eza || card.eza !== null;
 
-// TODO
 export const filterCardByOwned: FilterCardFunction<boolean> = (card, owned) =>
-  true;
+  !owned || box.includes(card.id);
 
-// TODO
-export const filterCardByMissing: FilterCardFunction<boolean> = (card, owned) =>
-  true;
+export const filterCardByMissing: FilterCardFunction<boolean> = (
+  card,
+  missing,
+) => !missing || !box.includes(card.id);
 
 export const filterCard = (card: Card, filter: CardsFilter) => (
   filterCardByName(card, filter.name) &&
@@ -79,6 +80,7 @@ export const filterCard = (card: Card, filter: CardsFilter) => (
   filterCardByYears(card, filter.years) &&
   filterCardByMax(card, filter.max) &&
   filterCardByEza(card, filter.eza) &&
-  filterCardByOwned(card, filter.owned) &&
-  filterCardByMissing(card, filter.missing)
+  (filter.owned === filter.missing ||
+    (filterCardByOwned(card, filter.owned) &&
+      filterCardByMissing(card, filter.missing)))
 );
