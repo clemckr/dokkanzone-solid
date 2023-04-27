@@ -4,7 +4,7 @@ import { categoriesDic } from "@/store/categories.store";
 import { linksDic } from "@/store/links.store";
 import { useParams } from "@solidjs/router";
 import { Component, createMemo, Show } from "solid-js";
-import CardActive from "./detail/CardActive";
+import CardConditionSkill from "./detail/CardConditionSkill";
 import CardCategories from "./detail/CardCategories";
 import CardLeader from "./detail/CardLeader";
 import CardLinks from "./detail/CardLinks";
@@ -54,7 +54,17 @@ const CardSpecs: Component = () => {
 
       {/* Active */}
       <Show when={card().active !== null}>
-        <CardActive active={card().active!} />
+        <CardConditionSkill skill={card().active!} name="Actif" />
+      </Show>
+
+      {/* Standby */}
+      <Show when={card().standby !== null}>
+        <CardConditionSkill skill={card().standby!} name="Standby" />
+      </Show>
+
+      {/* Finish */}
+      <Show when={card().finish !== null}>
+        <CardConditionSkill skill={card().finish!} name="Finish" />
       </Show>
 
       {/* Passive */}

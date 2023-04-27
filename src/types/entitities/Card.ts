@@ -19,8 +19,10 @@ export type Card = {
   potentialStats: Stat[];
   leader: Skill;
   supers: SuperAttack[];
-  passive: PassiveSkill;
-  active: ActiveSkill | null;
+  passive: EffectsSkill;
+  active: ConditionSkill | null;
+  standby: ConditionSkill | null;
+  finish: ConditionSkill | null;
   transformations: Transformation[];
   awakened: Awakened | null;
   eza: Eza | null;
@@ -48,11 +50,11 @@ export type Skill = {
   description: string;
 };
 
-export type PassiveSkill = Skill & {
+export type EffectsSkill = Skill & {
   effects: string[];
 };
 
-export type ActiveSkill = Skill & {
+export type ConditionSkill = Skill & {
   condition: string;
 };
 
@@ -76,7 +78,7 @@ export type Eza = {
   potentialStats: Stat[];
   leader: Skill;
   supers: SuperAttack[];
-  passive: PassiveSkill;
+  passive: EffectsSkill;
   date: string;
 };
 

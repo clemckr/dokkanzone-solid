@@ -16,19 +16,13 @@ async function fetchCards() {
   const data2: Card[] = await res2.json();
   data.sort((a, b) => sortCardByEzaDate(b, a) || sortCardById(b, a));
   const chars = new Set<string>();
-  const dic = data.reduce<Record<number, Card>>(
-    (acc, card) => {
-      chars.add(card.name);
-      return { ...acc, [card.id]: card };
-    },
-    {},
-  );
-  const dic2 = data2.reduce<Record<number, Card>>(
-    (acc, card) => {
-      return { ...acc, [card.id]: card };
-    },
-    {},
-  );
+  const dic = data.reduce<Record<number, Card>>((acc, card) => {
+    chars.add(card.name);
+    return { ...acc, [card.id]: card };
+  }, {});
+  const dic2 = data2.reduce<Record<number, Card>>((acc, card) => {
+    return { ...acc, [card.id]: card };
+  }, {});
   setCharacters([...chars].sort());
   setCardsDic((d) => ({ ...dic, ...dic2 }));
   return data;
@@ -82,9 +76,8 @@ const emptyCardsFilter: CardsFilter = {
   },
 };
 
-const [cardsFilter, setCardsFilter] = createStore<CardsFilter>(
-  initialCardsFilter,
-);
+const [cardsFilter, setCardsFilter] =
+  createStore<CardsFilter>(initialCardsFilter);
 
 export {
   cards,

@@ -13,47 +13,38 @@ export const filterCardByName: FilterCardFunction<string> = (card, name) =>
 
 export const filterCardByTypes: FilterCardFunction<CardType[]> = (
   card,
-  types,
+  types
 ) => !types.length || types.includes(card.type);
 
 export const filterCardByCharacters: FilterCardFunction<string[]> = (
   card,
-  characters,
+  characters
 ) => !characters.length || characters.includes(card.name);
 
 export const filterCardByClasses: FilterCardFunction<CardClass[]> = (
   card,
-  classes,
-) =>
-  !classes.length ||
-  classes.includes(card.class);
+  classes
+) => !classes.length || classes.includes(card.class);
 
 export const filterCardByRarities: FilterCardFunction<CardRarity[]> = (
   card,
-  rarities,
-) =>
-  !rarities.length ||
-  rarities.includes(card.rarity);
+  rarities
+) => !rarities.length || rarities.includes(card.rarity);
 
 export const filterCardByCollections: FilterCardFunction<CardCollection[]> = (
   card,
-  collections,
-) =>
-  !collections.length ||
-  collections.includes(card.collection);
+  collections
+) => !collections.length || collections.includes(card.collection);
 
-export const filterCardByCategories: FilterCardFunction<CardsFilterCategories> =
-  (
-    card,
-    categories,
-  ) =>
-    categories.type === "complete"
-      ? categories.ids.every((id) => card.categories.includes(id))
-      : categories.ids.some((id) => card.categories.includes(id));
+export const filterCardByCategories: FilterCardFunction<
+  CardsFilterCategories
+> = (card, categories) =>
+  categories.type === "complete"
+    ? categories.ids.every((id) => card.categories.includes(id))
+    : categories.ids.some((id) => card.categories.includes(id));
 
 export const filterCardByYears: FilterCardFunction<number[]> = (card, years) =>
-  !years.length ||
-  years.includes(card.year);
+  !years.length || years.includes(card.year);
 
 export const filterCardByMax: FilterCardFunction<boolean> = (card, max) =>
   !max || card.awakenedCards.length === 0;
@@ -66,10 +57,10 @@ export const filterCardByOwned: FilterCardFunction<boolean> = (card, owned) =>
 
 export const filterCardByMissing: FilterCardFunction<boolean> = (
   card,
-  missing,
+  missing
 ) => !missing || !box.includes(card.id);
 
-export const filterCard = (card: Card, filter: CardsFilter) => (
+export const filterCard = (card: Card, filter: CardsFilter) =>
   filterCardByName(card, filter.name) &&
   filterCardByCharacters(card, filter.characters) &&
   filterCardByTypes(card, filter.types) &&
@@ -82,5 +73,4 @@ export const filterCard = (card: Card, filter: CardsFilter) => (
   filterCardByEza(card, filter.eza) &&
   (filter.owned === filter.missing ||
     (filterCardByOwned(card, filter.owned) &&
-      filterCardByMissing(card, filter.missing)))
-);
+      filterCardByMissing(card, filter.missing)));

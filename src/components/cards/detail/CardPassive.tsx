@@ -1,9 +1,9 @@
-import { Eza, PassiveSkill } from "@/types/entitities/Card";
+import { Eza, EffectsSkill } from "@/types/entitities/Card";
 import { Component, For } from "solid-js";
 
 type Props = {
   isEza: boolean;
-  passive: PassiveSkill;
+  passive: EffectsSkill;
   eza: Eza | null;
 };
 

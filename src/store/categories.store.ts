@@ -12,13 +12,12 @@ async function fetchCategories() {
   const data: Category[] = await res.json();
   const dic = data.reduce<Record<number, Category>>(
     (acc, card) => ({ ...acc, [card.id]: card }),
-    {},
+    {}
   );
   setCategoriesDic(dic);
   return data;
 }
-const [categories, { refetch: categoriesRefetch }] = createResource<Category[]>(
-  fetchCategories,
-);
+const [categories, { refetch: categoriesRefetch }] =
+  createResource<Category[]>(fetchCategories);
 
 export { categories, categoriesDic, categoriesRefetch };

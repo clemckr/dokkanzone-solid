@@ -7,7 +7,7 @@ function getCardThumbnail(card: Card): string {
 
 function getTypeIcon(card: Card): string {
   return `${ASSETS_URL}/local/elements/element_icon_${
-    (card.awakened && card.unawakenedCards.length === 0)
+    card.awakened && card.unawakenedCards.length === 0
       ? card.type
       : `${card.type}_${card.class}`
   }.png`;
