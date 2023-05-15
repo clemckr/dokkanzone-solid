@@ -3,15 +3,36 @@ import { ASSETS_URL } from "@/utils/constants";
 import { useParams } from "@solidjs/router";
 import { Component, createMemo, For, Show } from "solid-js";
 import CardThumbnail from "./CardThumbnail";
+import { useCard } from "@/pages/CardProvider";
+import { getCardCollectionLabel } from "@/utils/cards/labels";
 
 const formatDate = (date: string) => new Date(date).toLocaleDateString();
 
 const CardInfos: Component = () => {
   const params = useParams<{ id: string }>();
+  const { selectedIsEza } = useCard();
   const card = createMemo(() => cardsDic()[+params.id]);
 
   return (
     <>
+      {/* Date */}
+      <section class="flex flex-col gap-y-2">
+        <h2 class="text-title-medium">Date de sortie</h2>
+        <p class="text-body-medium">
+          {selectedIsEza() && card().eza !== null
+            ? formatDate(card().eza!.date)
+            : formatDate(card().date)}
+        </p>
+      </section>
+
+      {/* Collection */}
+      <section class="flex flex-col gap-y-2">
+        <h2 class="text-title-medium">Collection</h2>
+        <p class="text-body-medium">
+          {getCardCollectionLabel(card().collection)}
+        </p>
+      </section>
+
       {/* Partners */}
       <section class="flex w-full flex-col gap-y-4">
         <h2 class="text-title-medium">Partenaires</h2>
